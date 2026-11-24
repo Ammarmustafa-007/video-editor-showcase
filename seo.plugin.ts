@@ -107,11 +107,22 @@ function head(site: Site, videos: Site) {
   const img = s.image ? (String(s.image).startsWith("http") ? s.image : url + s.image) : "";
   const name = `${site.hero.first} ${site.hero.last}`;
   const sameAs = Object.entries(site.links || {}).filter(([k]) => k !== "call").map(([, v]) => v);
+  const brand = s.brand || "Art by Qureshi";
+  const alt = (s.alternate_names || []).filter((x: string) => x !== brand);
+  const logo = s.logo ? url + s.logo : img;
+  const person = { "@type": "Person", "@id": `${url}/#person`, name, alternateName: alt.filter((x: string) => x !== name),
+    givenName: site.hero.first, familyName: site.hero.last, jobTitle: String(site.hero.role || "").replace(" · ", ", "), url: url + "/", image: img || undefined,
+    email: site.chat?.email ? `mailto:${site.chat.email}` : undefined, address: s.location ? { "@type": "PostalAddress", addressLocality: s.location } : undefined,
+    worksFor: { "@id": `${url}/#brand` }, knowsAbout: s.keywords, sameAs };
   const ld: Site[] = [
-    { "@context": "https://schema.org", "@type": "WebSite", name: "Art by Qureshi", alternateName: name, url: url + "/", inLanguage: "en" },
-    { "@context": "https://schema.org", "@type": "Person", name, jobTitle: site.hero.role, url, image: img || undefined,
-      email: site.chat?.email ? `mailto:${site.chat.email}` : undefined, address: s.location ? { "@type": "PostalAddress", addressLocality: s.location } : undefined,
-      knowsAbout: s.keywords, sameAs },
+    { "@context": "https://schema.org", "@type": "WebSite", "@id": `${url}/#website`, name: brand, alternateName: [name, ...alt.filter((x: string) => x !== name)],
+      url: url + "/", inLanguage: "en", publisher: { "@id": `${url}/#brand` } },
+    { "@context": "https://schema.org", "@type": "Organization", "@id": `${url}/#brand`, name: brand, alternateName: alt, url: url + "/",
+      logo: logo || undefined, image: img || undefined, email: site.chat?.email || undefined, founder: { "@id": `${url}/#person` }, sameAs,
+      description: s.description },
+    { "@context": "https://schema.org", "@type": "ProfilePage", "@id": `${url}/#profile`, url: url + "/", name: s.title, mainEntity: person,
+      isPartOf: { "@id": `${url}/#website` } },
+    { "@context": "https://schema.org", ...person },
     { "@context": "https://schema.org", "@type": "ProfessionalService", name: `${name} – video editing`, url, image: img || undefined,
       areaServed: "Worldwide", address: s.location ? { "@type": "PostalAddress", addressLocality: s.location } : undefined,
       description: s.description,
@@ -140,6 +151,7 @@ function head(site: Site, videos: Site) {
     `<meta name="twitter:description" content="${esc(s.description)}" />`,
     img ? `<meta name="twitter:image" content="${esc(img)}" />` : "",
     s.google_verification ? `<meta name="google-site-verification" content="${esc(s.google_verification)}" />` : "",
+    /^[a-f0-9]{16,64}$/i.test(s.indexnow_key || "") ? `<meta name="indexnow-key" content="${esc(s.indexnow_key)}" />` : "",
     `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>`,
   ];
   return tags.filter(Boolean).join("\n    ");
@@ -149,7 +161,8 @@ function noscript(site: Site, videos: Site, services: Site[] = [], cases: Site[]
   const name = `${site.hero.first} ${site.hero.last}`;
   const secs = (videos.sections || []).map((x: Site) => `<li><b>${esc(x.eyebrow)}</b>: ${esc(x.title)}. ${esc(x.subtitle || "")}</li>`).join("");
   const links = Object.entries(site.links || {}).map(([k, v]) => `<a href="${esc(v)}">${esc(k)}</a>`).join(" · ");
-  return `<noscript><main><h1>${esc(name)}, ${esc(site.hero.role)}</h1><p>${esc(site.hero.tagline)}</p>
+  const brand = site.seo?.brand || "Art by Qureshi";
+  return `<noscript><main><h1>${esc(name)}, ${esc(site.hero.role)} | ${esc(brand)}</h1><p>${esc(brand)} is the portfolio of ${esc(name)}. ${esc(site.hero.tagline)}</p>
       <p>${(site.hero.stats || []).map((x: Site) => `${esc(x.value)} ${esc(x.label)}`).join(" · ")}</p><ul>${secs}</ul>
       <nav>${services.map((x) => `<a href="/services/${esc(x.slug)}">${esc(x.title)}</a>`).join(" · ")}${cases.map((c) => ` · <a href="/work/${esc(c.slug)}">${esc(c.client)} case study</a>`).join("")}</nav>
       <p>Email: <a href="mailto:${esc(site.chat?.email)}">${esc(site.chat?.email)}</a> · ${links}</p></main></noscript>`;

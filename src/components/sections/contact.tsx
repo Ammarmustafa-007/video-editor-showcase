@@ -9,7 +9,7 @@ import { HoloPortrait } from "@/components/site/HoloPortrait";
 
 const cards = [
   { icon: Phone, label: "Phone", value: "+92 300 3322338", href: "https://wa.me/+923003322338?text=Hello" },
-  { icon: Mail, label: "Email", value: "connect.qureshiiii@gmail.com", href: "mailto:connect.qureshiiii@gmail.com" },
+  { icon: Mail, label: "Email", value: "abdullah@artbyqureshi.me", href: "mailto:abdullah@artbyqureshi.me" },
   { icon: ({ size = 20 }: { size?: number; className?: string }) => (
     <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none">
       <defs>

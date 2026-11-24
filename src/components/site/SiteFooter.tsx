@@ -92,9 +92,9 @@ export function SiteFooter() {
               <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-brand-yellow/20"><Phone size={14}/></div>
               +92 300 3322338
             </a>
-            <a href="mailto:connect.qureshiiii@gmail.com" className="flex items-center gap-3 hover:text-brand-yellow transition-colors group break-all">
+            <a href="mailto:abdullah@artbyqureshi.me" className="flex items-center gap-3 hover:text-brand-yellow transition-colors group break-all">
               <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-brand-yellow/20"><Mail size={14}/></div>
-              connect.qureshiiii@gmail.com
+              abdullah@artbyqureshi.me
             </a>
           </div>
         </div>

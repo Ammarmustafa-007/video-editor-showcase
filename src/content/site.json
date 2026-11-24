@@ -1,6 +1,6 @@
 {
   "hero": {
-    "eyebrow": "Meet",
+    "eyebrow": "Art by Qureshi",
     "first": "Abdullah",
     "last": "Qureshi",
     "role": "Video Editor · Specialized in AI",
@@ -28,7 +28,7 @@
   },
   "chat": {
     "endpoint": "/api/abq",
-    "email": "connect.qureshiiii@gmail.com",
+    "email": "abdullah@artbyqureshi.me",
     "whatsapp": "https://wa.me/923003322338?text=Hello%20Abdullah"
   },
   "showreel": {
@@ -45,9 +45,14 @@
   },
   "seo": {
     "site_url": "https://artbyqureshi.me",
-    "title": "Abdullah Qureshi | Video Editor Specialized in AI, Reels & Weddings",
-    "description": "Freelance video editor specialized in AI video editing, reels, wedding films and long-form for clients in the USA, Canada, Australia and the Gulf.",
+    "title": "Art by Qureshi | Abdullah Qureshi, Video Editor",
+    "description": "Art by Qureshi is the portfolio of Abdullah Qureshi (Mr Qureshi), a freelance video editor for AI videos, reels, weddings and YouTube.",
     "keywords": [
+      "art by qureshi",
+      "abdullah qureshi",
+      "abdullah qureshi video editor",
+      "mr qureshi",
+      "artbyqureshi",
       "ai video editing",
       "ai video editor",
       "freelance video editor",
@@ -62,6 +67,14 @@
     "image": "/og.jpg",
     "location": "Lahore, Pakistan",
     "google_verification": "",
-    "indexnow_key": ""
+    "indexnow_key": "0aed71868c1cd9863ee43b1b0e9dd55b",
+    "brand": "Art by Qureshi",
+    "alternate_names": [
+      "Art by Qureshi",
+      "ArtbyQureshi",
+      "Mr Qureshi",
+      "Abdullah Qureshi"
+    ],
+    "logo": "/apple-touch-icon.png"
   }
 }
