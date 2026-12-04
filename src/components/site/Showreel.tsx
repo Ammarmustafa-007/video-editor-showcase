@@ -27,6 +27,16 @@ export function Showreel() {
     return () => io.disconnect();
   }, [reduced]);
 
+  // the reel file (several MB) is only fetched when the visitor gets near it, so the first screen loads fast
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const el = section.current;
+    if (!el || near) return;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); io.disconnect(); } }, { rootMargin: "600px 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [near]);
+
   // play only while on screen
   useEffect(() => {
     const v = video.current;
@@ -37,7 +47,7 @@ export function Showreel() {
     }, { threshold: 0.35 });
     io.observe(v);
     return () => io.disconnect();
-  }, [paused]);
+  }, [paused, near]);
 
   const withSound = () => {
     const v = video.current;
@@ -72,12 +82,12 @@ export function Showreel() {
               <div className="relative overflow-hidden rounded-[28px]">
                 <video
                   ref={video}
-                  src={asset(reel.src)}
+                  src={near ? asset(reel.src) : undefined}
                   poster={asset(reel.poster)}
                   muted={muted}
                   loop
                   playsInline
-                  preload="metadata"
+                  preload="none"
                   className="block aspect-[9/16] w-full bg-black object-cover"
                   aria-label={reel.title}
                 />
